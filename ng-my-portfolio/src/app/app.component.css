@@ -5,6 +5,47 @@ body {
   max-width: 100%;
 }
 
+/* Keep project slides and the sections below them in normal document flow. */
+.opaque-box {
+  height: auto !important;
+  min-height: 0;
+  padding-bottom: 4rem;
+}
+
+.opaque-box .header { margin-bottom: 2rem; }
+.opaque-box .container { position: relative; z-index: 12; }
+.opaque-box ngb-carousel { display: block; }
+.opaque-box .img-block {
+  height: clamp(240px, 45vw, 520px);
+  background: #100d19;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.opaque-box img.carousel {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+}
+.opaque-box .carousel-caption.text {
+  top: auto;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 1rem 3rem 2.5rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .92) 45%);
+  border-radius: 0 0 10px 10px;
+}
+.opaque-box .btnCar { margin: 0 !important; font-size: clamp(1rem, 2.5vw, 2rem) !important; }
+.opaque-box .btnCar:hover { font-size: clamp(1rem, 2.5vw, 2rem) !important; }
+.opaque-box .description { margin: .25rem 0 0; }
+.opaque-box .planet1, .opaque-box .planet2, .opaque-box .planet3,
+.opaque-box .planet4, .opaque-box .planet5 { position: absolute; pointer-events: none; }
+footer { position: relative !important; }
+
 .blurred-box-1 {
   height: auto !important;
   min-height: 250px;
