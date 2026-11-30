@@ -1,8 +1,6 @@
 /*import {Directive, Input, ElementRef, HostListener} from '@angular/core';*/
 import {Directive, ElementRef, HostListener, Input, Renderer2} from '@angular/core';
 
-const input = Input('ratio');
-
 @Directive({
   selector: '[appParallax]'
 })
@@ -19,17 +17,22 @@ export class ParallaxDirective {
   ) { }
 
   @HostListener('window:scroll')
+  @HostListener('window:resize')
   // tslint:disable-next-line:typedef
   onWindowScroll() {
-    this.planet2.setProperty(
+    this.planet2.setStyle(
       this.planet1.nativeElement,
-      'style',
-      `transform: translateY(-${this.getTranslation()}px)`);
+      'transform',
+      `translateY(${this.getTranslation()}px)`);
   }
 
   // tslint:disable-next-line:typedef
   private getTranslation() {
-    return window.scrollY * this.factor / 10;
+    const parent = this.planet1.nativeElement.parentElement;
+    if (!parent) { return 0; }
+    const bounds = parent.getBoundingClientRect();
+    const distance = (window.innerHeight / 2) - (bounds.top + bounds.height / 2);
+    return Math.max(-25, Math.min(25, distance * this.factor / 100));
   }
   /*
   @input parallaxRatio1 = 1;

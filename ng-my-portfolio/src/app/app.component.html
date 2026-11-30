@@ -128,11 +128,13 @@
     </div>
 
     <!-- floating planets -->
-    <div appParallax [factor]="7" class="planet1" id="planet1"></div>
-    <div class="planet4" id="planet4"></div>
-    <div appParallax [factor]="7" class="planet2" id="planet2"></div>
-    <div appParallax [factor]="13" class="planet3" id="planet3"></div>
-    <div appParallax [factor]="5" class="planet5" id="planet5"></div>
+    <div class="planet-field" aria-hidden="true">
+      <div appParallax [factor]="7" class="planet1" id="planet1"></div>
+      <div appParallax [factor]="4" class="planet4" id="planet4"></div>
+      <div appParallax [factor]="6" class="planet2" id="planet2"></div>
+      <div appParallax [factor]="9" class="planet3" id="planet3"></div>
+      <div appParallax [factor]="5" class="planet5" id="planet5"></div>
+    </div>
   </div>
   <div class="form-box">
     <!-- Reviews from people -->

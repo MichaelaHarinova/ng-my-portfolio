@@ -42,8 +42,31 @@ body {
 .opaque-box .btnCar { margin: 0 !important; font-size: clamp(1rem, 2.5vw, 2rem) !important; }
 .opaque-box .btnCar:hover { font-size: clamp(1rem, 2.5vw, 2rem) !important; }
 .opaque-box .description { margin: .25rem 0 0; }
-.opaque-box .planet1, .opaque-box .planet2, .opaque-box .planet3,
-.opaque-box .planet4, .opaque-box .planet5 { position: absolute; pointer-events: none; }
+.planet-field {
+  position: relative;
+  width: min(100%, 1100px);
+  height: clamp(300px, 42vw, 440px);
+  margin: 2.5rem auto 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.opaque-box .planet-field > div {
+  position: absolute;
+  float: none;
+  margin: 0;
+  right: auto;
+  background-size: contain;
+  background-repeat: no-repeat;
+  z-index: 1;
+}
+.opaque-box .planet-field .planet1 { width: clamp(60px, 10vw, 110px); height: clamp(60px, 10vw, 110px); left: 5%; top: 10%; }
+.opaque-box .planet-field .planet2 { width: clamp(75px, 12vw, 135px); height: clamp(75px, 12vw, 135px); left: 34%; top: 46%; }
+.opaque-box .planet-field .planet3 { width: clamp(95px, 17vw, 190px); height: clamp(95px, 17vw, 190px); left: 67%; top: 8%; }
+.opaque-box .planet-field .planet4 { width: clamp(45px, 7vw, 75px); height: clamp(45px, 7vw, 75px); left: 18%; top: 70%; }
+.opaque-box .planet-field .planet5 { background-image: url('../assets/planet4.png'); width: clamp(65px, 9vw, 105px); height: clamp(65px, 9vw, 105px); left: 78%; top: 68%; }
+@media (prefers-reduced-motion: reduce) {
+  .opaque-box .planet-field > div { transform: none !important; }
+}
 footer { position: relative !important; }
 
 .blurred-box-1 {
