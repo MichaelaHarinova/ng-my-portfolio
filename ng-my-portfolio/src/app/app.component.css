@@ -5,6 +5,39 @@ body {
   max-width: 100%;
 }
 
+.blurred-box-1 {
+  height: auto !important;
+  min-height: 250px;
+  overflow: visible !important;
+  z-index: 20;
+}
+
+.myImg {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f5a8ea;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.myImg:focus-visible { outline: 2px solid #f5a8ea; outline-offset: 3px; }
+.profile-photo {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(600px, 90vw);
+  z-index: 30;
+  pointer-events: none;
+}
+.profile-photo img { display: block; width: 100%; max-height: 55vh; object-fit: contain; }
+.profile-preview:hover .profile-photo,
+.myImg:focus-visible + .profile-photo,
+.profile-photo.profile-photo-open { display: block; }
+
 .bodyBasic {
   background: rgb(11 26 46);
   max-width: 100%;
@@ -729,25 +762,6 @@ a:hover {
     padding: 20px;
     margin-top: 150px;
     backdrop-filter: blur(4px);
-  }
-
-  .myImg {
-    color: #f5a8ea;
-    font-weight: bold;
-  }
-
-  .myImg:hover:after {
-    background: url(src/assets/profilePic.png) no-repeat;
-    background-size: 100%;
-    display: block;
-    content: "";
-    width: 800px;
-    height: 100%;
-    z-index: 4;
-    max-height: 100%;
-    position: fixed;
-    top: 50%;
-    left: 20%;
   }
 
   /* main div - parallax surface */

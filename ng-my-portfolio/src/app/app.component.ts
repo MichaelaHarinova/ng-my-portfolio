@@ -13,6 +13,7 @@ import {NgbCarousel} from '@ng-bootstrap/ng-bootstrap';
 
 export class AppComponent implements OnInit {
   title = 'MyPortfolio';
+  photoOpen = false;
 
   IniTop = 0;
   parallaxRatio = 0.5;

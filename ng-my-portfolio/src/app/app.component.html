@@ -30,7 +30,7 @@
 <div class="bodyBasic">
   <div class="blurred-box-1">
     <h1 class="text-center">Welcome to {{title}}!</h1>
-    <p>My name is <span class="myImg">Michaela Hariňová</span>, I'm junior web developer and programmer based in
+    <p>My name is <span class="profile-preview"><button class="myImg" type="button" aria-label="Show photo of Michaela Hariňová" (click)="photoOpen = !photoOpen" [attr.aria-expanded]="photoOpen">Michaela Hariňová</button><span class="profile-photo" [class.profile-photo-open]="photoOpen"><img src="assets/profile-cutout.png" alt="Michaela Hariňová and a costumed character"></span></span>, I'm junior web developer and programmer based in
       Belgium.
       I have diverse set of skills, ranging from HTML + CSS + JavaScrip
       to Angular and all the way to PHP, Symfony and C#.</p>
@@ -59,7 +59,7 @@
         </ng-template>
         <ng-template ngbSlide>
           <div class="img-block ">
-            <img class="carousel" src="assets/ajaxPoke.png " alt="Img 2">
+            <img class="carousel" src="assets/ajaxPoke.png" alt="Img 2">
           </div>
           <div class="carousel-caption text">
             <h3><a class="btnCar btn btn-outline-dark" href="https://github.com/MichaelaHarinova/Ajax-pokedex">AJAX Pokedex</a>
